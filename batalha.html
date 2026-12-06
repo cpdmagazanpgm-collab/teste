@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f47721">
+    <title>Duelo na Arena</title>
+    <link rel="stylesheet" href="batalha.css">
+</head>
+<body>
+    <main class="arena">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Vila da Folha</p>
+                <h1>Duelo na Arena</h1>
+            </div>
+            <button id="logout" class="ghost" type="button">Sair</button>
+        </header>
+
+        <section class="hud" aria-label="Situação dos lutadores">
+            <div class="panel">
+                <p class="name">Kiri, o Andarilho</p>
+                <div class="bar hp" role="img" aria-label="Vida de Kiri"><span id="hero-hp-bar"></span></div>
+                <p class="stats">Vida <b id="hero-hp-text">100</b> · Energia <b id="hero-en-text">50</b></p>
+                <div class="bar en" role="img" aria-label="Energia de Kiri"><span id="hero-en-bar"></span></div>
+            </div>
+            <div class="panel right">
+                <p class="name">Ônix, a Senhora das Marés</p>
+                <div class="bar hp" role="img" aria-label="Vida de Ônix"><span id="rival-hp-bar"></span></div>
+                <p class="stats">Vida <b id="rival-hp-text">100</b></p>
+            </div>
+        </section>
+
+        <section class="field" aria-label="Arena de batalha">
+            <div class="moon" aria-hidden="true"></div>
+            <div class="ground" aria-hidden="true"></div>
+
+            <div id="hero" class="fighter hero">
+                <svg viewBox="0 0 120 200" role="img" aria-label="Kiri, lutador de lenço azul-turquesa e cajado de bambu">
+                    <ellipse cx="60" cy="192" rx="34" ry="6" fill="rgb(0 0 0 / 22%)"/>
+                    <line x1="98" y1="40" x2="98" y2="188" stroke="#8a6a3b" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="98" cy="38" r="6" fill="#2fb6a3"/>
+                    <path d="M40 188 L44 130 H76 L80 188 Z" fill="#2c3a63"/>
+                    <path d="M34 128 Q60 108 86 128 L82 92 Q60 82 38 92 Z" fill="#3b4f8a"/>
+                    <path d="M82 100 L98 90" stroke="#3b4f8a" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="98" cy="90" r="5" fill="#f2c9a0"/>
+                    <path d="M40 92 Q60 102 80 92 L84 104 Q60 118 36 104 Z" fill="#2fb6a3"/>
+                    <path d="M36 102 Q22 112 20 134 Q34 124 42 112 Z" fill="#2fb6a3"/>
+                    <circle cx="60" cy="58" r="24" fill="#f2c9a0"/>
+                    <path d="M34 54 Q36 28 62 30 Q86 30 86 54 Q74 42 60 44 Q46 42 34 54 Z" fill="#1f5b4a"/>
+                    <path d="M44 24 L50 38 L56 22 L62 38 L70 24 L72 40" fill="#1f5b4a"/>
+                    <circle cx="51" cy="60" r="3" fill="#24211f"/>
+                    <circle cx="69" cy="60" r="3" fill="#24211f"/>
+                    <path d="M53 70 Q60 75 67 70" stroke="#24211f" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div id="rival" class="fighter rival">
+                <svg viewBox="0 0 120 200" role="img" aria-label="Ônix, feiticeira de manto violeta e cajado em forma de lua">
+                    <ellipse cx="60" cy="192" rx="36" ry="6" fill="rgb(0 0 0 / 22%)"/>
+                    <line x1="100" y1="48" x2="100" y2="188" stroke="#4a3b6b" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M100 18 A18 18 0 1 0 100 54 A13 13 0 1 1 100 18 Z" fill="#e8d36a"/>
+                    <path d="M30 190 L38 100 Q60 86 82 100 L90 190 Z" fill="#4b2c82"/>
+                    <path d="M44 190 L60 120 L76 190 Z" fill="#6d46b8"/>
+                    <path d="M36 104 Q60 92 84 104 L82 118 Q60 108 38 118 Z" fill="#e8d36a"/>
+                    <path d="M84 112 L100 92" stroke="#4b2c82" stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="100" cy="90" r="5" fill="#e6bfa0"/>
+                    <path d="M30 60 Q28 24 60 22 Q92 24 90 60 L92 100 Q80 90 78 70 L42 70 Q40 90 28 100 Z" fill="#2a4f9e"/>
+                    <circle cx="60" cy="58" r="22" fill="#e6bfa0"/>
+                    <path d="M38 52 Q60 30 82 52 Q70 44 60 46 Q50 44 38 52 Z" fill="#2a4f9e"/>
+                    <path d="M46 59 H56 M64 59 H74" stroke="#24211f" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M54 70 Q60 73 66 70" stroke="#8c2d4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <circle cx="60" cy="40" r="3" fill="#e8d36a"/>
+                </svg>
+            </div>
+
+            <div id="fx" class="fx" aria-hidden="true"></div>
+        </section>
+
+        <section class="controls" aria-label="Ações">
+            <button id="btn-attack" type="button">Golpe de cajado</button>
+            <button id="btn-guard" type="button">Defender</button>
+            <button id="btn-special" type="button">Rajada de vento (40)</button>
+        </section>
+
+        <ol id="log" class="log" aria-live="polite"></ol>
+
+        <div id="result" class="result" hidden>
+            <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+                <h2 id="result-title"></h2>
+                <p id="result-text"></p>
+                <button id="btn-restart" type="button">Jogar de novo</button>
+            </div>
+        </div>
+    </main>
+    <script src="batalha.js" defer></script>
+</body>
+</html>

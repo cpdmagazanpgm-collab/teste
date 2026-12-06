@@ -13,4 +13,11 @@ loginForm.addEventListener("submit", (event) => {
         ? "Acesso liberado! Bem-vindo à Vila da Folha."
         : "Login ou senha incorretos. Tente novamente.";
     loginMessage.dataset.state = isValid ? "success" : "error";
+
+    if (isValid) {
+        sessionStorage.setItem("vila-acesso", "ok");
+        setTimeout(() => {
+            window.location.href = "batalha.html";
+        }, 900);
+    }
 });
